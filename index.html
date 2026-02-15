@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minta Maaf</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f0f0f0;
+            padding: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        .buttons {
+            margin-top: 30px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            margin: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        #maafin {
+            background-color: #4CAF50;
+            color: white;
+        }
+        #engga {
+            background-color: #f44336;
+            color: white;
+            position: relative;
+        }
+        .success {
+            display: none;
+            margin-top: 20px;
+            font-size: 20px;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <h1>sayang maafin aku yaa</h1>
+    <p>pliss ☹️☹️☹️☹️☹️☹️☹️</p>
+    <div class="buttons">
+        <button id="maafin">Maafin</button>
+        <button id="engga">Engga</button>
+    </div>
+
+    <div class="success" id="success">makasihhh sayangggg lopyuuuu 🥰🥰🥰
+        <img src="aaaa.jpeg" alt="">
+    </div>
+
+    <script>
+        const maafinBtn = document.getElementById('maafin');
+        const enggaBtn = document.getElementById('engga');
+        const successMsg = document.getElementById('success');
+
+        let scale = 1;
+
+        enggaBtn.addEventListener('click', () => {
+            // Pindahkan tombol engga ke posisi acak setiap kali diklik
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            enggaBtn.style.position = 'absolute';
+            enggaBtn.style.left = x + 'px';
+            enggaBtn.style.top = y + 'px';
+
+            // Perbesar tombol maafin setiap kali diklik
+            scale += 0.1;
+            maafinBtn.style.transform = `scale(${scale})`;
+        });
+
+        maafinBtn.addEventListener('click', () => {
+            // Sembunyikan tombol dan tampilkan pesan sukses
+            document.querySelector('.buttons').style.display = 'none';
+            successMsg.style.display = 'block';
+        });
+    </script>
+</body>
+</html>
